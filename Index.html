@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VenomTopup - Store Game Terpercaya</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #0f172a; color: white; line-height: 1.6; }
+    
+    header {
+      background: linear-gradient(90deg, #1e293b, #0f172a);
+      padding: 20px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: 800;
+      color: #facc15;
+      border-bottom: 1px solid #334155;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .hero { padding: 30px 20px; text-align: center; background: #1e293b; }
+    .hero h1 { font-size: 28px; color: #facc15; }
+    .hero p { color: #94a3b8; font-size: 14px; }
+
+    .container { width: 95%; max-width: 1000px; margin: auto; padding: 20px 0; }
+    
+    .section-title { margin-bottom: 15px; font-size: 18px; font-weight: bold; display: flex; align-items: center; gap: 10px; }
+    .section-title span { background: #facc15; color: black; padding: 2px 8px; rounded: 5px; border-radius: 4px; }
+
+    .games {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      background: #1e293b;
+      border-radius: 15px;
+      overflow: hidden;
+      border: 1px solid #334155;
+      transition: 0.3s;
+      cursor: pointer;
+      text-align: center;
+    }
+    .card:hover { border-color: #facc15; transform: translateY(-5px); }
+    .card img { width: 100%; height: 120px; object-fit: cover; }
+    .card-content { padding: 10px; }
+    .card-content h3 { font-size: 14px; }
+
+    .form-section {
+      background: #1e293b;
+      padding: 25px;
+      border-radius: 20px;
+      border: 1px solid #334155;
+    }
+
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; margin-bottom: 8px; font-size: 14px; color: #cbd5e1; }
+    
+    .input-flex { display: flex; gap: 10px; }
+    input, select {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      background: #0f172a;
+      color: white;
+      font-size: 15px;
+    }
+    input:focus { border-color: #facc15; outline: none; }
+
+    .price-box {
+      margin: 20px 0;
+      padding: 20px;
+      background: #0f172a;
+      border-radius: 12px;
+      border: 1px dashed #facc15;
+      text-align: center;
+    }
+    .price-box span { display: block; color: #94a3b8; font-size: 12px; }
+    .price-box h2 { color: #facc15; font-size: 24px; }
+
+    .btn {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 12px;
+      background: #facc15;
+      color: black;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn:hover { background: #eab308; transform: scale(1.02); }
+
+    footer { text-align: center; padding: 30px; color: #64748b; font-size: 12px; border-top: 1px solid #334155; }
+  </style>
+</head>
+<body>
+
+  <header>VENOM<span style="color:white">TOPUP</span></header>
+
+  <section class="hero">
+    <h1>Top Up Game Instan</h1>
+    <p>Proses otomatis 24 Jam. Masuk dalam hitungan detik.</p>
+  </section>
+
+  <div class="container">
+    <div class="section-title"><span>1</span> Pilih Game</div>
+    <div class="games">
+      <div class="card" onclick="selectGame('Mobile Legends')">
+        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=400" alt="ML">
+        <div class="card-content"><h3>Mobile Legends</h3></div>
+      </div>
+      <div class="card" onclick="selectGame('Free Fire')">
+        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=400" alt="FF">
+        <div class="card-content"><h3>Free Fire</h3></div>
+      </div>
+      <div class="card" onclick="selectGame('PUBG Mobile')">
+        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=400" alt="PUBG">
+        <div class="card-content"><h3>PUBG Mobile</h3></div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="section-title"><span>2</span> Detail Pesanan</div>
+      
+      <div class="form-group">
+        <label>Game Terpilih</label>
+        <input type="text" id="game" readonly placeholder="Klik game di atas">
+      </div>
+
+      <div class="form-group">
+        <label>ID Player & Zone (Jika Ada)</label>
+        <div class="input-flex">
+          <input type="number" id="playerId" placeholder="User ID">
+          <input type="number" id="zoneId" placeholder="(Zone ID)" style="width: 40%;">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Pilih Nominal</label>
+        <select id="nominal" onchange="updatePrice()">
+          <option value="0">-- Pilih Nominal Diamond --</option>
+          <option value="2000>5 Diamonds - Rp500</option>
+          <option value=""> Diamonds10 - Rp2.000</option>
+          <option value="15500">50 Diamonds - Rp8.000</option>
+          <option value="23800">55 Diamonds - Rp11.000</option>
+          <option value="46500">80 Diamonds - Rp13.000</option>
+          <option value="69000">100 Diamonds - Rp17.000</option>
+          <option value="120000">140 Diamonds - Rp21.000</option>
+          <option value="195000">190 Diamonds - Rp29.000</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Metode Pembayaran</label>
+        <select id="payment">
+          <option value="QRIS">QRIS (Otomatis)</option>
+          <option value="DANA">DANA</option>
+          <option value="OVO">OVO</option>
+          <option value="GoPay">GoPay</option>
+        </select>
+      </div>
+
+      <div class="price-box">
+        <span>Total Pembayaran:</span>
+        <h2 id="priceDisplay">Rp0</h2>
+      </div>
+
+      <button class="btn" onclick="checkout()">PESAN SEKARANG</button>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 VenomTopup Store | Hubungi WhatsApp: 085136939164
+  </footer>
+
+  <script>
+    function selectGame(name) {
+      document.getElementById('game').value = name;
+      // Beri tanda visual pada card (opsional)
+    }
+
+    function updatePrice() {
+      const val = document.getElementById('nominal').value;
+      const formatted = new Intl.NumberFormat('id-ID').format(val);
+      document.getElementById('priceDisplay').innerText = 'Rp' + formatted;
+    }
+
+    function checkout() {
+      const game = document.getElementById('game').value;
+      const uid = document.getElementById('playerId').value;
+      const zid = document.getElementById('zoneId').value;
+      const nominalText = document.getElementById('nominal').options[document.getElementById('nominal').selectedIndex].text;
+      const price = document.getElementById('priceDisplay').innerText;
+      const payment = document.getElementById('payment').value;
+
+      if (!game || !uid || document.getElementById('nominal').value == "0") {
+        alert('Harap isi ID dan pilih nominal!');
+        return;
+      }
+
+      const waNum = "6285136939164";
+      const msg = `Halo Admin, Saya ingin order:%0A%0A` +
+                  `🎮 Game: *${game}*%0A` +
+                  `🆔 ID: *${uid} (${zid})*%0A` +
+                  `💎 Nominal: *${nominalText}*%0A` +
+                  `💰 Harga: *${price}*%0A` +
+                  `💳 Bayar: *${payment}*%0A%0A` +
+                  `Mohon segera diproses ya!`;
+      
+      window.open(`https://wa.me/${waNum}?text=${msg}`, '_blank');
+    }
+  </script>
+</body>
+</html>
